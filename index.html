@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Romantic Birthday Surprise</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #ffe6e6, #ffb3ba, #ffdfba, #ffffba);
+            background-size: 400% 400%;
+            animation: gradientShift 10s ease infinite;
+            color: #333;
+            overflow-x: hidden;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+        @keyframes gradientShift {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+        .section {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            transform: translateX(100%);
+            transition: transform 1s ease;
+            padding: 20px;
+        }
+        .section.active {
+            transform: translateX(0);
+        }
+        .section.prev {
+            transform: translateX(-100%);
+        }
+        h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 3rem;
+            margin-bottom: 20px;
+            text-align: center;
+            color: #d63384;
+        }
+        p {
+            font-size: 1.2rem;
+            line-height: 1.6;
+            text-align: center;
+            max-width: 600px;
+            margin-bottom: 30px;
+        }
+        button {
+            background: linear-gradient(45deg, #ff6b9d, #c44569);
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            font-size: 1.2rem;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            font-family: 'Poppins', sans-serif;
+        }
+        button:hover {
+            transform: scale(1.05);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+        }
+        #intro p {
+            font-size: 1.1rem;
+        }
+        #game {
+            flex-direction: column;
+        }
+        #game-area {
+            width: 300px;
+            height: 300px;
+            background: rgba(255, 255, 255, 0.8);
+            border-radius: 20px;
+            position: relative;
+            margin: 20px 0;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        }
+        #heart {
+            font-size: 3rem;
+            position: absolute;
+            cursor: pointer;
+            transition: transform 0.2s ease;
+        }
+        #heart:hover {
+            transform: scale(1.2);
+        }
+        #score {
+            font-size: 1.5rem;
+            margin-top: 20px;
+        }
+        #gifts {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            max-width: 800px;
+            width: 100%;
+        }
+        .gift {
+            background: rgba(255, 255, 255, 0.9);
+            padding: 20px;
+            border-radius: 15px;
+            text-align: center;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s ease;
+        }
+        .gift:hover {
+            transform: scale(1.05);
+        }
+        .gift h3 {
+            font-family: 'Playfair Display', serif;
+            color: #d63384;
+            margin-bottom: 10px;
+        }
+        #final {
+            text-align: center;
+        }
+        #final h1 {
+            font-size: 4rem;
+            animation: zoomIn 2s ease-in-out;
+        }
+        #final p {
+            font-size: 1.5rem;
+            margin-bottom: 20px;
+        }
+        @keyframes zoomIn {
+            from { transform: scale(0.5); opacity: 0; }
+            to { transform: scale(1); opacity: 1; }
+        }
+        @media (max-width: 768px) {
+            h1 { font-size: 2rem; }
+            p { font-size: 1rem; }
+            #game-area { width: 250px; height: 250px; }
+            #gifts { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+    <div id="intro" class="section active">
+        <h1>Happy Birthday My Jaana ❤️</h1>
+        <p>My dearest Jaana, on this special day, I want to celebrate the incredible person you are. Your smile lights up my world, your laughter is my favorite melody, and your love is the greatest gift I've ever received. May this birthday bring you endless joy, surrounded by the warmth of those who cherish you. You are my everything, and I am so grateful to have you in my life. Happy Birthday, my love! 🎉</p>
+        <button id="start-btn">Start Your Surprise 🎁</button>
+    </div>
+
+    <div id="game" class="section">
+        <h1>Catch My Love 💖</h1>
+        <div id="game-area">
+            <div id="heart">❤️</div>
+        </div>
+        <div id="score">Score: 0 / 5</div>
+    </div>
+
+    <div id="gifts" class="section">
+        <h1>Your Gifts 💝</h1>
+        <div class="gift">
+            <h3>Gift 1</h3>
+            <p>A day filled with your favorite treats and endless cuddles.</p>
+        </div>
+        <div class="gift">
+            <h3>Gift 2</h3>
+            <p>A romantic dinner under the stars, just for us.</p>
+        </div>
+        <div class="gift">
+            <h3>Gift 3</h3>
+            <p>Tickets to that concert you've been dreaming about.</p>
+        </div>
+        <div class="gift">
+            <h3>Gift 4</h3>
+            <p>My heart, forever yours, with all my love.</p>
+        </div>
+        <button id="last-btn" style="margin-top: 30px;">Last Surprise 💋</button>
+    </div>
+
+    <div id="final" class="section">
+        <p>Come close…</p>
+        <p>My Jaana, you are the love of my life.</p>
+        <h1>Muahhhh 😘</h1>
+    </div>
+
+    <script>
+        let currentSection = 'intro';
+        let score = 0;
+        const heart = document.getElementById('heart');
+        const scoreDisplay = document.getElementById('score');
+
+        function moveHeart() {
+            const gameArea = document.getElementById('game-area');
+            const maxX = gameArea.clientWidth - 60;
+            const maxY = gameArea.clientHeight - 60;
+            const x = Math.random() * maxX;
+            const y = Math.random() * maxY;
+            heart.style.left = x + 'px';
+            heart.style.top = y + 'px';
+        }
+
+        function startGame() {
+            moveHeart();
+            const interval = setInterval(moveHeart, 1000);
+            heart.addEventListener('click', () => {
+                score++;
+                scoreDisplay.textContent = `Score: ${score} / 5`;
+                if (score >= 5) {
+                    clearInterval(interval);
+                    setTimeout(() => transitionTo('gifts'), 1000);
+                }
+            });
+        }
+
+        function transitionTo(sectionId) {
+            const current = document.getElementById(currentSection);
+            const next = document.getElementById(sectionId);
+            current.classList.add('prev');
+            current.classList.remove('active');
+            next.classList.add('active');
+            currentSection = sectionId;
+            if (sectionId === 'game') {
+                startGame();
+            }
+        }
+
+        document.getElementById('start-btn').addEventListener('click', () => transitionTo('game'));
+        document.getElementById('last-btn').addEventListener('click', () => transitionTo('final'));
+    </script>
+</body>
+</html>
